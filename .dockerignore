@@ -1,0 +1,9 @@
+target/
+uploads/
+.git
+.vscode
+.github
+docs
+HELP.md
+*.md
+application-local.properties

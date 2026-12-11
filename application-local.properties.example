@@ -1,0 +1,6 @@
+# Copia este archivo como application-local.properties y complétalo.
+spring.datasource.password=
+# Texto aleatorio de 32 caracteres o más:  openssl rand -base64 48
+app.jwt.secret=
+# Contraseña del superadmin que se crea en el primer arranque
+app.superadmin.password=

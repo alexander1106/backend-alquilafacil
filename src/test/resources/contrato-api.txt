@@ -1,0 +1,118 @@
+ciudad sin nombre | 400 | El nombre de la ciudad es obligatorio.
+ciudad sin departamento | 400 | El departamento o región es obligatorio.
+ciudad crear | 201 | Ciudad registrada correctamente. | [activo, createdAt, departamento, destacado, id, nombre, notas, updatedAt]
+ciudad duplicada | 409 | La ciudad ya existe.
+ciudad obtener | 200 | Ciudad encontrada. | [activo, createdAt, departamento, destacado, id, nombre, notas, updatedAt]
+ciudad 404 | 404 | Ciudad no encontrada.
+ciudad actualizar | 200 | Ciudad actualizada correctamente. | [activo, createdAt, departamento, destacado, id, nombre, notas, updatedAt]
+ciudad eliminar | 200 | Ciudad eliminada correctamente.
+ciudad eliminar 404 | 404 | Ciudad no encontrada.
+plan sin nombre | 400 | El nombre del plan es obligatorio.
+plan precio negativo | 400 | El precio mensual es obligatorio y no puede ser negativo (usa 0 para un plan gratuito).
+plan limite cero | 400 | El límite de propiedades debe ser mayor a cero (usa 999 para ilimitadas).
+plan crear | 201 | Plan registrado correctamente. | [activo, beneficios, createdAt, cuartosLimite, descripcion, destacado, id, nombre, precioMensual, propiedadesLimite, updatedAt]
+plan duplicado | 400 | Ya existe un plan con ese nombre.
+plan listar | 200 | Listado de planes. | [activo, beneficios, createdAt, cuartosLimite, descripcion, destacado, id, nombre, precioMensual, propiedadesLimite, updatedAt]
+plan obtener | 200 | Plan encontrado. | [activo, beneficios, createdAt, cuartosLimite, descripcion, destacado, id, nombre, precioMensual, propiedadesLimite, updatedAt]
+plan actualizar | 200 | Plan actualizado correctamente. | [activo, beneficios, createdAt, cuartosLimite, descripcion, destacado, id, nombre, precioMensual, propiedadesLimite, updatedAt]
+plan eliminar | 200 | Plan eliminado correctamente.
+plan eliminar 404 | 404 | Plan no encontrado.
+propietario sin nombre | 400 | El nombre del propietario es obligatorio.
+propietario sin password | 400 | La contraseña inicial es obligatoria.
+propietario ciudad mala | 400 | La ciudad no existe.
+propietario plan malo | 400 | El plan no existe.
+propietario crear | 201 | Propietario registrado correctamente. | [ciudadId, ciudadNombre, email, estadoCuenta, estadoPagoPlan, fechaRegistro, id, nombre, planId, planNombre, telefono, usuario]
+propietario usuario repetido | 400 | El usuario ya existe.
+propietario email repetido | 400 | El email ya está registrado.
+propietario telefono repetido | 400 | El teléfono ya está registrado.
+propietario obtener | 200 | Propietario encontrado. | [ciudadId, ciudadNombre, email, estadoCuenta, estadoPagoPlan, fechaRegistro, id, nombre, planId, planNombre, telefono, usuario]
+propietario 404 | 404 | Propietario no encontrado.
+propietario actualizar | 200 | Propietario actualizado. | [ciudadId, ciudadNombre, email, estadoCuenta, estadoPagoPlan, fechaRegistro, id, nombre, planId, planNombre, telefono, usuario]
+propiedad sin nombre | 400 | El nombre es obligatorio.
+propiedad sin direccion | 400 | La dirección es obligatoria.
+propiedad sin ciudad | 400 | La ciudad es obligatoria.
+propiedad sin pisos | 400 | El número de pisos debe ser mayor a 0.
+propiedad ciudad inexistente | 400 | La ciudad no existe.
+propiedad crear | 201 | Propiedad registrada correctamente. | [activo, ciudad, createdAt, direccion, id, nombre, numeroPisos, propietario, updatedAt]
+propiedad duplicada | 400 | El propietario ya tiene una propiedad con ese nombre.
+propiedad listar | 200 | Listado de propiedades. | [activo, ciudad, createdAt, direccion, id, nombre, numeroPisos, propietario, updatedAt]
+propiedad obtener | 200 | Propiedad encontrada. | [activo, ciudad, createdAt, direccion, id, nombre, numeroPisos, propietario, updatedAt]
+propiedad ajena | 400 | Propiedad no encontrada.
+propiedad actualizar | 200 | Propiedad actualizada correctamente. | [activo, ciudad, createdAt, direccion, id, nombre, numeroPisos, propietario, updatedAt]
+propiedad actualizar 404 | 400 | Propiedad no encontrada.
+cuarto sin numero | 400 | El número de habitación es obligatorio.
+cuarto precio cero | 400 | El precio mensual debe ser mayor a cero.
+cuarto piso fuera | 400 | La propiedad tiene 2 piso(s); el piso de la habitación no puede ser mayor.
+cuarto estado malo | 400 | El estado debe ser DISPONIBLE, OCUPADA, RESERVADA o MANTENIMIENTO.
+cuarto propiedad ajena | 400 | La propiedad no existe.
+cuarto crear | 201 | Habitación registrada correctamente. | [ciudadNombre, createdAt, descripcion, estado, fotos, garantia, id, numero, piso, portada, precioMensual, propiedadId, propiedadNombre, servicios, telefonoContacto, tipo, updatedAt]
+cuarto duplicado | 409 | Ya existe una habitación con ese número en la propiedad.
+cuarto crear 2 | 201 | Habitación registrada correctamente. | [ciudadNombre, createdAt, descripcion, estado, fotos, garantia, id, numero, piso, portada, precioMensual, propiedadId, propiedadNombre, servicios, telefonoContacto, tipo, updatedAt]
+cuarto crear 3 | 201 | Habitación registrada correctamente. | [ciudadNombre, createdAt, descripcion, estado, fotos, garantia, id, numero, piso, portada, precioMensual, propiedadId, propiedadNombre, servicios, telefonoContacto, tipo, updatedAt]
+cuarto limite plan | 403 | Alcanzaste el límite de 3 habitación(es) de tu plan. Contacta al administrador para ampliarlo.
+cuarto listar | 200 | Listado de habitaciones. | [ciudadNombre, createdAt, descripcion, estado, fotos, garantia, id, numero, piso, portada, precioMensual, propiedadId, propiedadNombre, servicios, telefonoContacto, tipo, updatedAt]
+cuarto obtener | 200 | Habitación encontrada. | [ciudadNombre, createdAt, descripcion, estado, fotos, garantia, id, numero, piso, portada, precioMensual, propiedadId, propiedadNombre, servicios, telefonoContacto, tipo, updatedAt]
+cuarto ajeno | 404 | Habitación no encontrada.
+cuarto actualizar | 200 | Habitación actualizada correctamente. | [ciudadNombre, createdAt, descripcion, estado, fotos, garantia, id, numero, piso, portada, precioMensual, propiedadId, propiedadNombre, servicios, telefonoContacto, tipo, updatedAt]
+catalogo listar | 200 | 3 habitación(es) encontrada(s). | [ciudadNombre, createdAt, descripcion, estado, fotos, garantia, id, numero, piso, portada, precioMensual, propiedadNombre, servicios, telefonoContacto, tipo]
+catalogo filtros | 200 | Filtros del catálogo. | [ciudades, precioMaximo, precioMinimo, tipos, total]
+catalogo detalle | 200 | Habitación encontrada. | [ciudadNombre, createdAt, descripcion, estado, fotos, garantia, id, numero, piso, portada, precioMensual, propiedadNombre, servicios, telefonoContacto, tipo]
+catalogo 404 | 404 | Habitación no encontrada.
+inquilino sin nombre | 400 | El nombre completo es obligatorio.
+inquilino dni malo | 400 | El documento debe ser un DNI de 8 dígitos o un Carné de Extranjería válido.
+inquilino telefono malo | 400 | El teléfono no es válido.
+inquilino dia malo | 400 | El día de pago debe estar entre 1 y 31.
+inquilino fecha mala | 400 | La fecha de ingreso no es válida (usa AAAA-MM-DD).
+inquilino cuarto ajeno | 400 | La habitación no existe.
+inquilino contrato malo | 400 | El plazo debe ser TRES_MESES, SEIS_MESES, UN_ANIO o PERSONALIZADO.
+inquilino crear | 201 | Inquilino registrado correctamente. | [contratoActivo, createdAt, diaPago, dni, email, estado, fechaIngreso, fechaSalida, habitacionId, habitacionNumero, id, nombre, propiedadId, propiedadNombre, telefono, updatedAt]
+inquilino cuarto ocupado | 409 | La habitación no está disponible (estado: OCUPADA).
+inquilino dni repetido | 409 | Ya hay un inquilino activo con ese DNI.
+inquilino listar | 200 | Listado de inquilinos. | [contratoActivo, createdAt, diaPago, dni, email, estado, fechaIngreso, fechaSalida, habitacionId, habitacionNumero, id, nombre, propiedadId, propiedadNombre, telefono, updatedAt]
+inquilino listar estado malo | 400 | El estado debe ser ACTIVO o RETIRADO.
+inquilino obtener | 200 | Inquilino encontrado. | [contratoActivo, createdAt, diaPago, dni, email, estado, fechaIngreso, fechaSalida, habitacionId, habitacionNumero, id, nombre, propiedadId, propiedadNombre, telefono, updatedAt]
+inquilino ajeno | 404 | Inquilino no encontrado.
+inquilino actualizar | 200 | Inquilino actualizado correctamente. | [contratoActivo, createdAt, diaPago, dni, email, estado, fechaIngreso, fechaSalida, habitacionId, habitacionNumero, id, nombre, propiedadId, propiedadNombre, telefono, updatedAt]
+contrato sin inquilino | 400 | El inquilino es obligatorio.
+contrato plazo malo | 400 | El plazo debe ser TRES_MESES, SEIS_MESES, UN_ANIO o PERSONALIZADO.
+contrato fecha mala | 400 | La fecha de inicio no es válida (usa AAAA-MM-DD).
+contrato inquilino ajeno | 400 | El inquilino no existe.
+contrato crear | 201 | Contrato registrado correctamente. | [clausulaAllanamientoFuturo, clausulaNormasConvivencia, clausulaProhibicionSubarriendo, clausulaServiciosBasicos, condicionesAdicionales, createdAt, depositoGarantia, estado, fechaFin, fechaFinalizacion, fechaInicio, habitacionId, habitacionNumero, id, inquilinoId, inquilinoNombre, plazo, propiedadId, propiedadNombre, rentaMensual, updatedAt]
+contrato duplicado | 409 | El inquilino ya tiene un contrato activo. Finalízalo antes de crear uno nuevo.
+contrato listar | 200 | Listado de contratos. | [clausulaAllanamientoFuturo, clausulaNormasConvivencia, clausulaProhibicionSubarriendo, clausulaServiciosBasicos, condicionesAdicionales, createdAt, depositoGarantia, estado, fechaFin, fechaFinalizacion, fechaInicio, habitacionId, habitacionNumero, id, inquilinoId, inquilinoNombre, plazo, propiedadId, propiedadNombre, rentaMensual, updatedAt]
+contrato listar estado malo | 400 | El estado debe ser ACTIVO, FINALIZADO o RESCINDIDO.
+contrato obtener | 200 | Contrato encontrado. | [clausulaAllanamientoFuturo, clausulaNormasConvivencia, clausulaProhibicionSubarriendo, clausulaServiciosBasicos, condicionesAdicionales, createdAt, depositoGarantia, estado, fechaFin, fechaFinalizacion, fechaInicio, habitacionId, habitacionNumero, id, inquilinoId, inquilinoNombre, plazo, propiedadId, propiedadNombre, rentaMensual, updatedAt]
+contrato 404 | 404 | Contrato no encontrado.
+contrato finalizar | 200 | Contrato actualizado correctamente. | [clausulaAllanamientoFuturo, clausulaNormasConvivencia, clausulaProhibicionSubarriendo, clausulaServiciosBasicos, condicionesAdicionales, createdAt, depositoGarantia, estado, fechaFin, fechaFinalizacion, fechaInicio, habitacionId, habitacionNumero, id, inquilinoId, inquilinoNombre, plazo, propiedadId, propiedadNombre, rentaMensual, updatedAt]
+ticket sin propiedad | 400 | La propiedad es obligatoria.
+ticket sin cuarto | 400 | La habitación es obligatoria.
+ticket sin problema | 400 | El problema o avería es obligatorio.
+ticket prioridad mala | 400 | La prioridad debe ser BAJA, MEDIA, ALTA o URGENTE.
+ticket cuarto ajeno | 400 | La habitación no existe o no pertenece a la propiedad indicada.
+ticket crear | 201 | Ticket de mantenimiento registrado correctamente. | [createdAt, detalles, estado, habitacionId, habitacionNumero, id, prioridad, problema, propiedadId, propiedadNombre, resueltoEn, updatedAt]
+ticket listar | 200 | Listado de tickets de mantenimiento. | [createdAt, detalles, estado, habitacionId, habitacionNumero, id, prioridad, problema, propiedadId, propiedadNombre, resueltoEn, updatedAt]
+ticket filtro malo | 400 | El estado o la prioridad indicados no son válidos.
+ticket obtener | 200 | Ticket encontrado. | [createdAt, detalles, estado, habitacionId, habitacionNumero, id, prioridad, problema, propiedadId, propiedadNombre, resueltoEn, updatedAt]
+ticket actualizar sin problema | 400 | El problema o avería es obligatorio.
+ticket actualizar | 200 | Ticket actualizado correctamente. | [createdAt, detalles, estado, habitacionId, habitacionNumero, id, prioridad, problema, propiedadId, propiedadNombre, resueltoEn, updatedAt]
+ticket 404 | 404 | Ticket no encontrado.
+propiedad con cuartos | 409 | No se puede eliminar: la propiedad tiene habitaciones registradas. Elimina primero sus habitaciones.
+cuarto con inquilino | 409 | No se puede eliminar una habitación ocupada. Cambia su estado primero.
+inquilino con contratos | 409 | No se puede eliminar: el inquilino tiene contratos registrados (historial). Elimina primero esos contratos.
+retiro fecha mala | 400 | La fecha de salida no es válida (usa AAAA-MM-DD).
+retiro | 200 | Inquilino retirado. La habitación quedó disponible. | [contratoActivo, createdAt, diaPago, dni, email, estado, fechaIngreso, fechaSalida, habitacionId, habitacionNumero, id, nombre, propiedadId, propiedadNombre, telefono, updatedAt]
+retiro repetido | 409 | El inquilino ya fue retirado.
+contrato eliminar | 200 | Contrato eliminado correctamente.
+inquilino eliminar | 200 | Inquilino eliminado correctamente.
+inquilino eliminar 404 | 404 | Inquilino no encontrado.
+cuarto con tickets | 409 | No se puede eliminar: la habitación tiene tickets de mantenimiento registrados. Elimina primero esos tickets.
+ticket eliminar | 200 | Ticket eliminado correctamente.
+cuarto eliminar | 200 | Habitación eliminada correctamente.
+cuarto eliminar 404 | 404 | Habitación no encontrada.
+propiedad eliminar | 200 | Propiedad eliminada correctamente.
+propiedad eliminar 404 | 404 | Propiedad no encontrada.
+ciudad en uso | 409 | No se puede eliminar: la ciudad está en uso por propietarios o propiedades. Desactívala en su lugar.
+plan en uso | 409 | No se puede eliminar: el plan está asignado a uno o más propietarios. Desactívalo en su lugar.
+propietario eliminar | 200 | Propietario eliminado.
+propietario eliminar 404 | 404 | Propietario no encontrado.
+owner en catalogos | 403 | No tienes permisos para realizar esta acción.
