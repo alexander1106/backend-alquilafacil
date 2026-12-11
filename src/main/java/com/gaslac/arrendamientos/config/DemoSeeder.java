@@ -37,6 +37,7 @@ import com.gaslac.arrendamientos.entity.MantenimientoTickets.Prioridad;
 import com.gaslac.arrendamientos.entity.Pagos;
 import com.gaslac.arrendamientos.entity.Pagos.EstadoPago;
 import com.gaslac.arrendamientos.entity.Pagos.MetodoPago;
+import com.gaslac.arrendamientos.entity.PagosPlataforma;
 import com.gaslac.arrendamientos.entity.Planes;
 import com.gaslac.arrendamientos.entity.Propiedades;
 import com.gaslac.arrendamientos.entity.TicketsSoporte;
@@ -86,6 +87,9 @@ public class DemoSeeder implements CommandLineRunner {
     /** Habitaciones que crea la demo: el plan de la cuenta tiene que permitirlas. */
     private static final int HABITACIONES_DEMO = 6;
 
+    /** Nombre del plan que creaban las versiones anteriores solo para la demo. */
+    private static final String PLAN_ANTIGUO = "Plan Demo";
+
     private final UsuariosRepository usuariosRepository;
     private final CiudadRepository ciudadRepository;
     private final PlanesRepository planesRepository;
@@ -133,6 +137,7 @@ public class DemoSeeder implements CommandLineRunner {
                     cargarPagos(demo);
                     cargarGastos(demo);
                     cargarSoporte(demo);
+                    cargarCobrosPlataforma(demo);
                 }
 
             });
@@ -151,10 +156,20 @@ public class DemoSeeder implements CommandLineRunner {
 
         if (existente != null) {
 
-            // Una demo creada con un plan más chico que sus datos de ejemplo se pasa a uno que le alcance.
-            if (existente.getPlan() == null || !alcanzaParaDemo(existente.getPlan())) {
+            Planes anterior = existente.getPlan();
+
+            // Sin plan, con uno más chico que sus datos o con el antiguo "Plan Demo": pasa al Pro.
+            if (anterior == null || !alcanzaParaDemo(anterior) || PLAN_ANTIGUO.equals(anterior.getNombre())) {
                 existente.setPlan(planParaDemo());
-                existente = usuariosRepository.save(existente);
+                existente.setEstadoPagoPlan(EstadoPagoPlan.AL_DIA);
+                existente = usuariosRepository.saveAndFlush(existente);
+
+                if (anterior != null && PLAN_ANTIGUO.equals(anterior.getNombre())
+                        && !usuariosRepository.existsByPlanId(anterior.getId())) {
+                    planesRepository.delete(anterior);
+                }
+            } else {
+                planParaDemo();
             }
 
             return existente;
@@ -182,7 +197,7 @@ public class DemoSeeder implements CommandLineRunner {
         demo.setCiudad(ciudad);
         demo.setPlan(plan);
         demo.setEstadoCuenta(EstadoCuenta.activo);
-        demo.setEstadoPagoPlan(EstadoPagoPlan.EN_PRUEBA);
+        demo.setEstadoPagoPlan(EstadoPagoPlan.AL_DIA);
         demo.setPasswordHash(passwordEncoder.encode(password));
 
         log.info("Se creó la cuenta demo (usuario='{}').", usuario);
@@ -285,6 +300,7 @@ public class DemoSeeder implements CommandLineRunner {
                 cargarPagos(demo);
                 cargarGastos(demo);
                 cargarSoporte(demo);
+                cargarCobrosPlataforma(demo);
             }
 
         });
@@ -671,14 +687,70 @@ public class DemoSeeder implements CommandLineRunner {
     }
 
 
-    /** Primer plan activo cuyos límites alcanzan para los datos de ejemplo; si no hay, crea "Plan Demo". */
+    /** Asegura los planes de pago que se ofrecen y devuelve el que usa la cuenta demo. */
     private Planes planParaDemo() {
 
+        // Si ya hay un plan gratis (con el nombre que sea) no se crea otro.
+        boolean hayGratis = planesRepository.findAll().stream()
+                .anyMatch(p -> p.getPrecioMensual().signum() == 0 && !PLAN_ANTIGUO.equals(p.getNombre()));
+
+        if (!hayGratis) {
+            plan("Plan Gratuito", "0.00", 1, 5, "Para empezar con tus primeros cuartos.");
+        }
+
+        plan("Plan Básico", "29.00", 3, 20, "Para el propietario con varias casas.");
+
+        return plan("Plan Pro", "59.00", 10, 100, "Para quien vive de sus alquileres.");
+
+    }
+
+
+    private Planes plan(String nombrePlan, String precio, int propiedades, int cuartos, String descripcion) {
+
         return planesRepository.findAll().stream()
-                .filter(p -> Boolean.TRUE.equals(p.getActivo()))
-                .filter(this::alcanzaParaDemo)
+                .filter(p -> p.getNombre().equalsIgnoreCase(nombrePlan))
                 .findFirst()
-                .orElseGet(this::crearPlan);
+                .orElseGet(() -> {
+                    Planes plan = new Planes();
+                    plan.setNombre(nombrePlan);
+                    plan.setPrecioMensual(new BigDecimal(precio));
+                    plan.setPropiedadesLimite(propiedades);
+                    plan.setCuartosLimite(cuartos);
+                    plan.setDescripcion(descripcion);
+                    return planesRepository.save(plan);
+                });
+
+    }
+
+
+    /** Suscripción de la demo a la plataforma: los últimos cuatro meses pagados. */
+    private void cargarCobrosPlataforma(Usuarios demo) {
+
+        if (!pagosPlataformaRepository.findAllByPropietarioId(demo.getId()).isEmpty()) {
+            return;
+        }
+
+        LocalDate hoy = LocalDate.now();
+
+        List<PagosPlataforma> cobros = new ArrayList<>();
+
+        for (int atras = 3; atras >= 0; atras--) {
+
+            LocalDate periodo = hoy.minusMonths(atras).withDayOfMonth(1);
+
+            PagosPlataforma cobro = new PagosPlataforma();
+            cobro.setPropietario(demo);
+            cobro.setPeriodo(periodo);
+            cobro.setMonto(demo.getPlan().getPrecioMensual());
+            cobro.setFechaVencimiento(periodo.withDayOfMonth(5));
+            cobro.setFechaPago(periodo.withDayOfMonth(Math.min(3, atras == 0 ? hoy.getDayOfMonth() : 3)));
+            cobro.setMetodo(MetodoPago.values()[atras % MetodoPago.values().length]);
+            cobro.setEstado(EstadoPago.PAGADO);
+            cobros.add(cobro);
+
+        }
+
+        pagosPlataformaRepository.saveAll(cobros);
 
     }
 
@@ -687,19 +759,6 @@ public class DemoSeeder implements CommandLineRunner {
 
         return plan.getCuartosLimite() != null && plan.getCuartosLimite() >= HABITACIONES_DEMO
                 && plan.getPropiedadesLimite() != null && plan.getPropiedadesLimite() >= 1;
-
-    }
-
-
-    private Planes crearPlan() {
-
-        Planes plan = new Planes();
-        plan.setNombre("Plan Demo");
-        plan.setPrecioMensual(BigDecimal.ZERO);
-        plan.setCuartosLimite(10);
-        plan.setPropiedadesLimite(2);
-
-        return planesRepository.save(plan);
 
     }
 
