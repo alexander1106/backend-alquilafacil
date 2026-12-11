@@ -34,3 +34,10 @@ build/
 
 # Fotos subidas por los usuarios
 uploads/
+
+# Secretos y configuracion local
+application-local.properties
+.env
+*.log
+*.sql.gz
+*.zip
