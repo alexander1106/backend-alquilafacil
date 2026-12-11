@@ -54,7 +54,7 @@ cuarto listar | 200 | Listado de habitaciones. | [ciudadNombre, createdAt, descr
 cuarto obtener | 200 | Habitación encontrada. | [ciudadNombre, createdAt, descripcion, estado, fotos, garantia, id, numero, piso, portada, precioMensual, propiedadId, propiedadNombre, servicios, telefonoContacto, tipo, updatedAt]
 cuarto ajeno | 404 | Habitación no encontrada.
 cuarto actualizar | 200 | Habitación actualizada correctamente. | [ciudadNombre, createdAt, descripcion, estado, fotos, garantia, id, numero, piso, portada, precioMensual, propiedadId, propiedadNombre, servicios, telefonoContacto, tipo, updatedAt]
-catalogo listar | 200 | 3 habitación(es) encontrada(s). | [ciudadNombre, createdAt, descripcion, estado, fotos, garantia, id, numero, piso, portada, precioMensual, propiedadNombre, servicios, telefonoContacto, tipo]
+catalogo listar | 200 | 12 habitación(es) encontrada(s). | [ciudadNombre, createdAt, descripcion, estado, fotos, garantia, id, numero, piso, portada, precioMensual, propiedadNombre, servicios, telefonoContacto, tipo]
 catalogo filtros | 200 | Filtros del catálogo. | [ciudades, precioMaximo, precioMinimo, tipos, total]
 catalogo detalle | 200 | Habitación encontrada. | [ciudadNombre, createdAt, descripcion, estado, fotos, garantia, id, numero, piso, portada, precioMensual, propiedadNombre, servicios, telefonoContacto, tipo]
 catalogo 404 | 404 | Habitación no encontrada.

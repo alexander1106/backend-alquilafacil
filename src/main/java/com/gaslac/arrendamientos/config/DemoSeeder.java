@@ -71,8 +71,8 @@ import lombok.RequiredArgsConstructor;
  * ejemplo solo se cargan mientras la cuenta no tenga ningún inquilino.
  *
  * La contraseña es aleatoria: a la cuenta solo se entra por /api/auth/demo.
- * Ninguna habitación queda DISPONIBLE para que no aparezcan en el catálogo
- * público.
+ * Ninguna habitación de esta cuenta queda DISPONIBLE: lo que muestra el catálogo
+ * público lo crea CatalogoDemoSeeder en otra cuenta.
  *
  * Corre después del SuperAdminSeeder (que solo actúa con la tabla vacía) y
  * nunca impide el arranque de la app si algo falla.

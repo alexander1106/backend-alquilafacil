@@ -83,4 +83,14 @@ class DemoAdminApiTest extends IntegrationTestBase {
         assertEquals(tickets, api.get("/api/soporte", demo).size());
         assertEquals(404, api.get("/api/gastos/" + basura, demo).status());
     }
+
+    @Test
+    void elCatalogoPublicoMuestraCuartosDeEjemploConFotos() {
+
+        Res catalogo = api.get("/api/cuartos?q=universidad", null);
+
+        assertEquals(200, catalogo.status());
+        assertEquals(1, catalogo.size());
+        assertTrue(catalogo.<String>json("$.data[0].portada").startsWith("https://images.unsplash.com/"));
+    }
 }
