@@ -2,7 +2,11 @@ package com.gaslac.arrendamientos.service;
 
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.UUID;
 
 import com.gaslac.arrendamientos.config.DemoSeeder;
 import com.gaslac.arrendamientos.dto.DemoEstadoDTO;
@@ -40,6 +44,14 @@ public class DemoService {
     @Value("${app.demo.usuario}")
     private String usuario;
 
+    @Value("${app.demo.superadmin.enabled}")
+    private boolean superadminEnabled;
+
+    @Value("${app.demo.superadmin.usuario}")
+    private String superadminUsuario;
+
+    private final PasswordEncoder passwordEncoder;
+
 
     public LoginResponseDTO ingresar(){
 
@@ -61,6 +73,13 @@ public class DemoService {
         }
 
 
+        return sesion(demo);
+
+    }
+
+
+    private LoginResponseDTO sesion(Usuarios demo){
+
         AuthenticatedUser user = new AuthenticatedUser(
                 demo.getId(),
                 demo.getUsuario(),
@@ -78,6 +97,47 @@ public class DemoService {
                 cuentaService.resumen(user.getId())
         );
         return data;
+
+    }
+
+
+    /**
+     * Sesión del SUPERADMIN de demostración. La cuenta se crea la primera vez,
+     * con una contraseña al azar que nadie conoce; el JwtAuthenticationFilter
+     * rechaza cualquier escritura hecha con ella.
+     */
+    @Transactional
+    public LoginResponseDTO ingresarSuperadmin(){
+
+        if(!enabled || !superadminEnabled){
+
+            throw new RecursoNoEncontradoException("La demo no está disponible.");
+
+        }
+
+        Usuarios demo = usuariosRepository.findByUsuarioIgnoreCase(superadminUsuario)
+                .orElseGet(this::crearSuperadminDemo);
+
+        if(demo.getRol() != Rol.SUPERADMIN || demo.getEstadoCuenta() != EstadoCuenta.activo){
+
+            throw new RecursoNoEncontradoException("La demo no está disponible.");
+
+        }
+
+        return sesion(demo);
+
+    }
+
+
+    private Usuarios crearSuperadminDemo(){
+
+        Usuarios u = new Usuarios();
+        u.setNombre("Super Admin (demo)");
+        u.setUsuario(superadminUsuario);
+        u.setEmail(superadminUsuario + "@alquilafacil.com");
+        u.setPasswordHash(passwordEncoder.encode(UUID.randomUUID().toString()));
+        u.setRol(Rol.SUPERADMIN);
+        return usuariosRepository.save(u);
 
     }
 

@@ -90,6 +90,12 @@ public class AuthController {
 
     }
 
+    /** Entrada sin credenciales al panel SUPERADMIN, en solo lectura. */
+    @PostMapping("/demo/superadmin")
+    public ResponseEntity<ApiResponse<?>> demoSuperadmin() {
+        return Respuestas.de(200, "Ingreso a la demo.", demoService.ingresarSuperadmin());
+    }
+
     /** Entrada directa a la cuenta de propietario demo, sin credenciales. */
     @PostMapping("/demo")
     @SecurityRequirements

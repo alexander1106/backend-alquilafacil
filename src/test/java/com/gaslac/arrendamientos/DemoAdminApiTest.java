@@ -30,6 +30,26 @@ class DemoAdminApiTest extends IntegrationTestBase {
     }
 
     @Test
+    void laDemoDelSuperadminVeTodoPeroNoPuedeCambiarNada() {
+
+        Res ingreso = api.post("/api/auth/demo/superadmin", null, "{}");
+        assertEquals(200, ingreso.status());
+        assertEquals("SUPERADMIN", ingreso.json("$.data.rol"));
+        String token = ingreso.json("$.data.token");
+
+        assertEquals(200, api.get("/api/propietarios", token).status());
+        assertEquals(200, api.get("/api/demo", token).status());
+
+        assertEquals(403, api.post("/api/demo/reiniciar", token, "{}").status());
+        assertEquals(403, api.post("/api/ciudades", token, "{}").status());
+        assertEquals(403, api.delete("/api/propietarios/1", token).status());
+        assertEquals(403, api.put("/api/auth/password", token, "{}").status());
+
+        // Volver a pulsar el botón con la sesión abierta sigue funcionando.
+        assertEquals(200, api.post("/api/auth/demo/superadmin", token, "{}").status());
+    }
+
+    @Test
     void reiniciarBorraLoQueDejoUnVisitanteYRestauraLosDatosDeEjemplo() {
 
         String demo = loginDemo();

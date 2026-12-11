@@ -68,7 +68,8 @@ public class SecurityConfig {
                 .requestMatchers(
                     HttpMethod.POST,
                     "/api/auth/login",
-                    "/api/auth/demo"
+                    "/api/auth/demo",
+                    "/api/auth/demo/superadmin"
                 ).permitAll()
 
                 .requestMatchers(
